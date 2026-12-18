@@ -1,0 +1,38 @@
+The sparse R package is almost entirely a verbatim copy of parts of the C
+source of SuiteSparse (https://github.com/DrTimothyAldenDavis/SuiteSparse).
+Original to this package are the R wrappers (R/), the build files
+(src/Makevars*, src/init.c, tools/Makevars.in), tools/vendor.sh,
+tools/patch.py, tools/fix_warnings.py and tools/check_linkage.sh, offered
+under the GNU General Public License, version 3 or later.
+
+Changes to the vendored sources (all made by tools/patch.py and
+tools/fix_warnings.py, marked "R package sparse" where not trivial):
+- no output to stdout/stderr and no exit() (SuiteSparse_config, CAMD,
+  CHOLMOD error handler, CXSparse cs_print, METIS)
+- no C rand(): CXSparse cs_randperm uses its own LCG, METIS its own
+  Mersenne Twister
+- METIS reports errors by longjmp to the thread's own entry point instead
+  of raise() + process-wide signal() handlers (thread safety)
+- sprintf -> snprintf in CHOLMOD/Check/cholmod_write.c
+- `(void) x ;` after variables that are unused in non-debug builds and
+  `f()` -> `f(void)` in METIS, to silence compiler warnings
+
+Vendored SuiteSparse version: see tools/SUITESPARSE_VERSION
+Vendored files: src/SuiteSparse/**, inst/include/**
+
+Licenses of the vendored modules (full texts in inst/licenses/):
+- SuiteSparse_config, AMD, CAMD, COLAMD, CCOLAMD: BSD 3-Clause
+  Copyright (c) Timothy A. Davis, Patrick R. Amestoy, Iain S. Duff,
+  Stefan Larimore, Sivasankaran Rajamanickam, University of Florida
+- CHOLMOD Utility, Check, Cholesky, Partition: LGPL-2.1-or-later
+  CHOLMOD MatrixOps, Modify, Supernodal: GPL-2.0-or-later
+  Copyright (c) 2005-2023, Timothy A. Davis and William W. Hager
+- CXSparse: LGPL-2.1-or-later, Copyright (c) 2006-2022, Timothy A. Davis
+- KLU, BTF: LGPL-2.1-or-later, Copyright (c) 2004-2022, University of
+  Florida; authors Timothy A. Davis and Ekanathan Palamadai Natarajan
+- METIS 5.1.0 (as modified in SuiteSparse_metis): Apache License 2.0,
+  Copyright 1995-2013, Regents of the University of Minnesota
+
+Apache-2.0 (METIS) is compatible with GPL-3 but not with GPL-2; the GPL
+modules of CHOLMOD are GPL-2.0-or-later. The package as a whole is therefore
+distributed under GPL (>= 3).

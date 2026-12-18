@@ -1,0 +1,48 @@
+Package: sparse
+Type: Package
+Title: Vendored 'SuiteSparse' Sparse Solvers for Linking by Other Packages
+Version: 7.14.1-1
+Date: 2026-12-11
+Authors@R: c(
+    person("Konrad", "Krämer", role = c("aut", "cre"),
+           email = "konrad_kraemer@yahoo.de"),
+    person("Timothy A.", "Davis", role = c("aut", "cph"),
+           comment = "SuiteSparse: AMD, CAMD, COLAMD, CCOLAMD, CHOLMOD, CXSparse, BTF, KLU"),
+    person("William W.", "Hager", role = c("ctb", "cph"),
+           comment = "CHOLMOD"),
+    person("Patrick R.", "Amestoy", role = c("ctb", "cph"),
+           comment = "AMD, CAMD"),
+    person("Iain S.", "Duff", role = c("ctb", "cph"),
+           comment = "AMD, CAMD"),
+    person("Stefan", "Larimore", role = c("ctb", "cph"),
+           comment = "COLAMD, CCOLAMD"),
+    person("Sivasankaran", "Rajamanickam", role = c("ctb", "cph"),
+           comment = "CCOLAMD"),
+    person("Ekanathan", "Palamadai Natarajan", role = c("ctb", "cph"),
+           comment = "KLU, BTF"),
+    person("George", "Karypis", role = c("ctb"),
+           comment = "METIS"),
+    person("Regents of the University of Minnesota", role = "cph",
+           comment = "METIS"),
+    person("University of Florida", role = "cph",
+           comment = "SuiteSparse modules"))
+Description: Bundles parts of the 'SuiteSparse' collection of sparse matrix
+    algorithms and builds them into a static library: the fill-reducing
+    orderings 'AMD', 'CAMD', 'COLAMD' and 'CCOLAMD', the sparse Cholesky
+    factorization 'CHOLMOD' (all modules, including supernodal factorization
+    and 'METIS' nested dissection), the concise sparse matrix package
+    'CXSparse' (LU, QR, triangular solves) and the sparse LU factorization
+    'KLU' with 'BTF'. Other packages use it by adding 'sparse' to 'LinkingTo'
+    for the headers and calling sparse::LdFlags() from their 'Makevars' to
+    link the library. 'SuiteSparse' is described in Davis (2006)
+    <doi:10.1137/1.9780898718881> and Chen et al. (2008)
+    <doi:10.1145/1391989.1391995>.
+License: GPL (>= 3)
+Copyright: file inst/COPYRIGHTS
+URL: https://github.com/Konrad1991/sparse,
+    https://github.com/DrTimothyAldenDavis/SuiteSparse
+BugReports: https://github.com/Konrad1991/sparse/issues
+Encoding: UTF-8
+NeedsCompilation: yes
+SystemRequirements: GNU make
+Suggests: tinytest, Rcpp
